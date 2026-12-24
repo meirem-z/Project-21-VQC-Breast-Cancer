@@ -1,5 +1,5 @@
 """
-Member 2 - Quantum Circuit & VQC (Project 21)
+
 4 qubits, angle encoding (RY), 2 variational layers {RY, RZ} + linear CNOT,
 measurement: <Z> on qubit 0.  Trainable parameters: 2 layers x 4 qubits x 2 = 16.
 """
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     import matplotlib
     matplotlib.use("Agg")
     fig, ax = qml.draw_mpl(vqc, level="top", style="pennylane")(x0, theta)
-    fig.savefig("/mnt/user-data/outputs/circuit_diagram.png", dpi=200, bbox_inches="tight")
+    fig.savefig("circuit_diagram.png", dpi=200, bbox_inches="tight")
 
     # --- tests on sample inputs
     rng = np.random.default_rng(0)
@@ -82,3 +82,4 @@ if __name__ == "__main__":
     fd = (float(vqc(x, t2)) - float(vqc(x, theta))) / eps
     print("Check 2: parameter-shift grad =", round(float(g[0, 0, 0]), 6), "| finite diff =", round(fd, 6))
     print("Gradient shape:", g.shape)
+    print("Circuit specs:", qml.specs(vqc, level="device")(x0, theta)["resources"])
