@@ -142,6 +142,37 @@ Additional information about dataset preparation and the classical SVM implement
 
 `docs/preprocessing_and_svm.md`
 
+
+
+
+
+## Quantum Circuit and VQC (Member 2)
+
+The quantum circuit is implemented in `src/quantum/vqc_circuit.py` with PennyLane:
+4 qubits, angle encoding (RY), 2 variational layers (trainable RY, RZ + linear CNOT),
+measurement of Pauli-Z on qubit 0 (16 trainable parameters).
+
+### Run
+```bash
+pip install pennylane matplotlib numpy
+python src/quantum/vqc_circuit.py
+```
+
+### Circuit diagram
+![VQC circuit](docs/circuit_diagram.png)
+
+### Circuit test results
+![Test output](docs/vqc_output.png)
+
+| Test | Result |
+|---|---|
+| Output range | <Z0> always in [-1, 1] |
+| x = 0, theta = 0 | <Z0> = +1.0 (expected +1) |
+| Parameter-shift vs finite difference | 0.500784 vs 0.500783 |
+| Gradient shape | (2, 4, 2) = 16 parameters |
+
+Full details: [docs/quantum_circuit.md](docs/quantum_circuit.md)
+
 ## 9. Project Status
 
 - [x] Dataset loading and exploration
@@ -154,3 +185,4 @@ Additional information about dataset preparation and the classical SVM implement
 - [x] Preprocessing and SVM documentation
 - [ ] Variational Quantum Classifier implementation
 - [ ] Final evaluation and comparison
+
