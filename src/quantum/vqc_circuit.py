@@ -82,4 +82,3 @@ if __name__ == "__main__":
     fd = (float(vqc(x, t2)) - float(vqc(x, theta))) / eps
     print("Check 2: parameter-shift grad =", round(float(g[0, 0, 0]), 6), "| finite diff =", round(fd, 6))
     print("Gradient shape:", g.shape)
-    print("Circuit specs:", qml.specs(vqc, level="device")(x0, theta)["resources"])
