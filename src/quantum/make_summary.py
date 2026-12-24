@@ -32,7 +32,8 @@ if "reuploading" in abl:
 L.append("\nValidation (mean over seeds): accuracy " + ms(main, "val", "accuracy") +
          ", F1 " + ms(main, "val", "f1_malignant") + ", AUC " + ms(main, "val", "auc_malignant") + "\n")
 L.append(f"Circuit: {main[0]['n_params']} parameters, {main[0]['n_gates']} gates, depth {main[0]['depth']}.\n")
-L.append("Official run (seed 42) test confusion matrix [[TN-mal, FP],[FN, TP-benign]] = "
+# FIX: rows = true class, columns = predicted class, order [malignant, benign]
+L.append("Official run (seed 42) test confusion matrix, malignant = positive, [[TP, FN], [FP, TN]] = "
          + str(main[0]["test"]["confusion_matrix"]) + "\n")
 
 L.append("## Ablation studies (seed 42, test set)\n")
