@@ -1,0 +1,22 @@
+{
+  "majority": {
+    "accuracy": 0.627906976744186,
+    "f1_malignant": 0.0,
+    "auc_malignant": 0.5
+  },
+  "svm_rbf_reference": {
+    "accuracy": 0.9534883720930233,
+    "f1_malignant": 0.9333333333333333,
+    "auc_malignant": 0.994212962962963,
+    "confusion_matrix": [
+      [
+        28,
+        4
+      ],
+      [
+        0,
+        54
+      ]
+    ]
+  }
+}

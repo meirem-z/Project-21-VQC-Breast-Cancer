@@ -1,0 +1,494 @@
+{
+  "layers": [
+    {
+      "name": "layers:layers=1",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 1,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 8,
+      "depth": 6,
+      "n_gates": 15,
+      "train_time_s": 31.31,
+      "val": {
+        "accuracy": 0.8941176470588236,
+        "f1_malignant": 0.8524590163934426,
+        "auc_malignant": 0.9469339622641509,
+        "confusion_matrix": [
+          [
+            26,
+            6
+          ],
+          [
+            3,
+            50
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8837209302325582,
+        "f1_malignant": 0.8275862068965517,
+        "auc_malignant": 0.9623842592592594,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            2,
+            52
+          ]
+        ]
+      },
+      "label": "layers=1"
+    },
+    {
+      "name": "layers:layers=2",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 52.37,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9705188679245282,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9693287037037037,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "layers=2"
+    },
+    {
+      "name": "layers:layers=3",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 3,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 24,
+      "depth": 14,
+      "n_gates": 37,
+      "train_time_s": 76.66,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9534198113207546,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9594907407407407,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "layers=3"
+    }
+  ],
+  "entangler": [
+    {
+      "name": "layers:layers=2",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 52.37,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9705188679245282,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9693287037037037,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "linear"
+    },
+    {
+      "name": "entangler:ring",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "ring",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 13,
+      "n_gates": 28,
+      "train_time_s": 56.44,
+      "val": {
+        "accuracy": 0.9176470588235294,
+        "f1_malignant": 0.8813559322033898,
+        "auc_malignant": 0.9492924528301887,
+        "confusion_matrix": [
+          [
+            26,
+            6
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.847457627118644,
+        "auc_malignant": 0.9583333333333333,
+        "confusion_matrix": [
+          [
+            25,
+            7
+          ],
+          [
+            2,
+            52
+          ]
+        ]
+      },
+      "label": "ring"
+    },
+    {
+      "name": "entangler:all-to-all",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "all",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 14,
+      "n_gates": 32,
+      "train_time_s": 60.48,
+      "val": {
+        "accuracy": 0.9176470588235294,
+        "f1_malignant": 0.8813559322033898,
+        "auc_malignant": 0.9498820754716981,
+        "confusion_matrix": [
+          [
+            26,
+            6
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.847457627118644,
+        "auc_malignant": 0.9618055555555556,
+        "confusion_matrix": [
+          [
+            25,
+            7
+          ],
+          [
+            2,
+            52
+          ]
+        ]
+      },
+      "label": "all-to-all"
+    }
+  ],
+  "optimizer": [
+    {
+      "name": "layers:layers=2",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 52.37,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9705188679245282,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9693287037037037,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "Adam"
+    },
+    {
+      "name": "optimizer:SPSA",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "spsa",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 46.25,
+      "val": {
+        "accuracy": 0.9176470588235294,
+        "f1_malignant": 0.8813559322033898,
+        "auc_malignant": 0.9716981132075472,
+        "confusion_matrix": [
+          [
+            26,
+            6
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9069767441860465,
+        "f1_malignant": 0.8620689655172413,
+        "auc_malignant": 0.9768518518518519,
+        "confusion_matrix": [
+          [
+            25,
+            7
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "SPSA"
+    },
+    {
+      "name": "optimizer:COBYLA",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "cobyla",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 18.31,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9699292452830188,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9693287037037037,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "COBYLA"
+    }
+  ],
+  "reuploading": [
+    {
+      "name": "layers:layers=2",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": false,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 10,
+      "n_gates": 26,
+      "train_time_s": 52.37,
+      "val": {
+        "accuracy": 0.9411764705882353,
+        "f1_malignant": 0.9152542372881356,
+        "auc_malignant": 0.9705188679245282,
+        "confusion_matrix": [
+          [
+            27,
+            5
+          ],
+          [
+            0,
+            53
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8953488372093024,
+        "f1_malignant": 0.8421052631578947,
+        "auc_malignant": 0.9693287037037037,
+        "confusion_matrix": [
+          [
+            24,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ]
+      },
+      "label": "no re-uploading"
+    },
+    {
+      "name": "reuploading:re-uploading",
+      "seed": 42,
+      "n_qubits": 4,
+      "n_layers": 2,
+      "entangler": "linear",
+      "reuploading": true,
+      "optimizer": "adam",
+      "n_params": 16,
+      "depth": 11,
+      "n_gates": 30,
+      "train_time_s": 59.12,
+      "val": {
+        "accuracy": 0.8470588235294118,
+        "f1_malignant": 0.8,
+        "auc_malignant": 0.9227594339622641,
+        "confusion_matrix": [
+          [
+            26,
+            6
+          ],
+          [
+            7,
+            46
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7441860465116279,
+        "f1_malignant": 0.6451612903225806,
+        "auc_malignant": 0.8449074074074074,
+        "confusion_matrix": [
+          [
+            20,
+            12
+          ],
+          [
+            10,
+            44
+          ]
+        ]
+      },
+      "label": "re-uploading"
+    }
+  ]
+}
