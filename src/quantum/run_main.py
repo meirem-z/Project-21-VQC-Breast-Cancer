@@ -82,7 +82,7 @@ grid = np.column_stack([G1.ravel(), G2.ravel(), np.tile(fixed, (G1.size, 1))])
 Z = vm.scores(qn, theta, grid).reshape(G1.shape)
 plt.figure(figsize=(6, 5))
 cs = plt.contourf(G1, G2, Z, levels=np.linspace(-1, 1, 21), cmap="RdBu", alpha=.8)
-plt.colorbar(cs, label=r"$\langle Z_0 \rangle$")
+plt.colorbar(cs, label=r"$\langle Z_3 \rangle$")
 plt.contour(G1, G2, Z, levels=[0], colors="k", linewidths=1.5)
 Xt = data["X_test"]
 plt.scatter(Xt[yte == 0, 0], Xt[yte == 0, 1], c="red", edgecolor="k", s=25, label="malignant (test)")

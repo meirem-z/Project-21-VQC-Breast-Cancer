@@ -1,5 +1,5 @@
 """
-vqc_model.py  -  Configurable Variational Quantum Classifier 
+vqc_model.py  -  Configurable Variational Quantum Classifier
 
 This module generalises vqc_circuit.py so that we can run the experiments of the
 project (ablations on layers / entanglement / optimizer / re-uploading, noise study).
@@ -8,7 +8,7 @@ training ~20x faster than looping over samples.
 
 Conventions (same as Member 1):
   * labels in processed_data.npz: 0 = malignant, 1 = benign
-  * circuit output  s = <Z0> in [-1, 1].   s >= 0  -> predict benign (1)
+  * circuit output  s = <Z3> (last qubit) in [-1, 1].   s >= 0  -> predict benign (1)
   * F1 and AUC are computed with MALIGNANT as the positive class.
 """
 import json
@@ -76,7 +76,7 @@ def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
                            "bit_flip": qml.BitFlip}[noise_type]
                 for i in range(n_qubits):
                     channel(noise, wires=i)
-        return qml.expval(qml.PauliZ(0))
+        return qml.expval(qml.PauliZ(n_qubits - 1))     # last qubit
 
     return qml.QNode(circuit, dev, interface="autograd", diff_method=diff)
 
@@ -87,7 +87,7 @@ def init_theta(seed=42, n_layers=2, n_qubits=4):
 
 
 def scores(qnode, theta, X):
-    """Circuit outputs <Z0> for all samples, as a plain numpy array."""
+    """Circuit outputs for all samples, as a plain numpy array."""
     out = qnode(pnp.array(X, requires_grad=False), theta)
     return np.asarray(out, dtype=float).reshape(-1)
 

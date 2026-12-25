@@ -1,7 +1,8 @@
 """
-Member 2 - Quantum Circuit & VQC (Project 21)
+
 4 qubits, angle encoding (RY), 2 variational layers {RY, RZ} + linear CNOT,
-measurement: <Z> on qubit 0.  Trainable parameters: 2 layers x 4 qubits x 2 = 16.
+measurement: <Z> on the LAST qubit (qubit 3), so that all 4 features reach the output.
+Trainable parameters: 2 layers x 4 qubits x 2 = 16.
 """
 import numpy as np
 import pennylane as qml
@@ -32,11 +33,11 @@ def variational_layer(w):
 # 2) QNode
 @qml.qnode(dev, interface="autograd", diff_method="parameter-shift")
 def vqc(x, theta):
-    """theta shape: (N_LAYERS, N_QUBITS, 2). Returns <Z_0> in [-1, 1]."""
+    """theta shape: (N_LAYERS, N_QUBITS, 2). Returns <Z_3> in [-1, 1]."""
     encoding(x)
     for l in range(N_LAYERS):
         variational_layer(theta[l])
-    return qml.expval(qml.PauliZ(0))
+    return qml.expval(qml.PauliZ(N_QUBITS - 1))
 
 
 def predict(x, theta):
@@ -65,7 +66,7 @@ if __name__ == "__main__":
     # --- tests on sample inputs
     rng = np.random.default_rng(0)
     samples = rng.uniform(-np.pi, np.pi, (6, N_QUBITS))
-    print("\n sample | <Z0>     | pred")
+    print("\n sample | <Z3>     | pred")
     for k, s in enumerate(samples):
         o = float(vqc(s, theta))
         assert -1 <= o <= 1
@@ -73,7 +74,7 @@ if __name__ == "__main__":
 
     # sanity checks
     z = float(vqc(np.zeros(4), qml.numpy.zeros((N_LAYERS, N_QUBITS, 2))))
-    print("\nCheck 1: x=0, theta=0 -> <Z0> =", z, "(expected +1)")
+    print("\nCheck 1: x=0, theta=0 -> <Z3> =", z, "(expected +1)")
     # parameter-shift gradient vs finite difference
     x = samples[0]
     g = qml.grad(lambda t: vqc(x, t))(theta)

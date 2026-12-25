@@ -2,7 +2,7 @@
 run_barren_plateau.py - Gradient variance vs number of qubits (extension of the project).
 For each n we draw random parameters, compute d<O>/d theta_0 with the PARAMETER-SHIFT rule
 (2 circuit evaluations) and report Var over draws.
-Three settings:  (a) local cost Z0, 2 layers (shallow)   (b) local cost Z0, n layers (deep)
+Three settings:  (a) local cost Z_{n-1}, 2 layers (shallow)   (b) local cost Z_{n-1}, n layers (deep)
                  (c) global cost Z0 Z1 ... Z_{n-1}, n layers (deep)
 Run:  python run_barren_plateau.py
 """
@@ -31,9 +31,9 @@ def make(n, layers, glob):
                 qml.RZ(th[l, i, 1], wires=i)
             for i in range(n - 1):
                 qml.CNOT(wires=[i, i + 1])
-        obs = qml.PauliZ(0)
+        obs = qml.PauliZ(n - 1)
         if glob:
-            for i in range(1, n):
+            for i in range(n - 1):
                 obs = obs @ qml.PauliZ(i)
         return qml.expval(obs)
     return f
