@@ -8,6 +8,9 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "quantum"))
 import vqc_model as vm
 
 GROUPS = {
@@ -49,11 +52,11 @@ for g in wanted:
 labels, acc, auc = [], [], []
 for g, items in res.items():
     for it in items:
-        labels.append(f"{g}: {it['label']}"); acc.append(it["test"]["accuracy"]); auc.append(it["test"]["auc_malignant"])
+        labels.append(f"{g}: {it['label']}"); acc.append(it["val"]["accuracy"]); auc.append(it["val"]["auc_malignant"])
 y = np.arange(len(labels))
 plt.figure(figsize=(7, 0.38 * len(labels) + 1.5))
-plt.barh(y - 0.2, acc, 0.4, label="Accuracy (test)")
-plt.barh(y + 0.2, auc, 0.4, label="AUC (test)")
+plt.barh(y - 0.2, acc, 0.4, label="Accuracy (validation)")
+plt.barh(y + 0.2, auc, 0.4, label="AUC (validation)")
 plt.yticks(y, labels, fontsize=8); plt.xlim(0.5, 1.0); plt.gca().invert_yaxis()
-plt.legend(fontsize=8, loc="lower right"); plt.grid(axis="x", alpha=.3); plt.title("Ablation studies (seed 42)")
+plt.legend(fontsize=8, loc="lower right"); plt.grid(axis="x", alpha=.3); plt.title("Ablation studies (seed 42, validation)")
 plt.tight_layout(); plt.savefig(vm.RESULTS / "fig_ablations.png", dpi=200); plt.close()

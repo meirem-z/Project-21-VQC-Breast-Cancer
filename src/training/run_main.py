@@ -9,6 +9,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_curve
 from sklearn.svm import SVC
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "quantum"))
 import vqc_model as vm
 
 SEEDS = [42, 1, 2]          # 42 = "official" run (its predictions are given to Member 3)
@@ -34,9 +37,14 @@ np.save(R / "trained_theta.npy", o["theta"])
 maj = int(np.bincount(data["y_train"]).argmax())
 yte = data["y_test"]
 base = {"majority": {"accuracy": float(np.mean(yte == maj)), "f1_malignant": 0.0, "auc_malignant": 0.5}}
-svm = SVC(kernel="rbf").fit(data["X_train"], data["y_train"])
+import time
+svm = SVC(kernel="rbf")
+start = time.perf_counter()
+svm.fit(data["X_train"], data["y_train"])
+svm_time = time.perf_counter() - start
 svm_s = svm.decision_function(data["X_test"])
 base["svm_rbf_reference"] = vm.metrics(svm_s, yte)
+base["svm_rbf_reference"]["train_time_s"] = svm_time
 vm.save_json(base, "baselines_reference.json")
 print("majority:", base["majority"]["accuracy"], "| SVM(ref):", round(base["svm_rbf_reference"]["accuracy"], 4))
 
@@ -82,7 +90,7 @@ grid = np.column_stack([G1.ravel(), G2.ravel(), np.tile(fixed, (G1.size, 1))])
 Z = vm.scores(qn, theta, grid).reshape(G1.shape)
 plt.figure(figsize=(6, 5))
 cs = plt.contourf(G1, G2, Z, levels=np.linspace(-1, 1, 21), cmap="RdBu", alpha=.8)
-plt.colorbar(cs, label=r"$\langle Z_3 \rangle$")
+plt.colorbar(cs, label=r"$\langle Z_0 \rangle$")
 plt.contour(G1, G2, Z, levels=[0], colors="k", linewidths=1.5)
 Xt = data["X_test"]
 plt.scatter(Xt[yte == 0, 0], Xt[yte == 0, 1], c="red", edgecolor="k", s=25, label="malignant (test)")

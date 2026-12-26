@@ -8,7 +8,7 @@ training ~20x faster than looping over samples.
 
 Conventions (same as Member 1):
   * labels in processed_data.npz: 0 = malignant, 1 = benign
-  * circuit output  s = <Z3> (last qubit) in [-1, 1].   s >= 0  -> predict benign (1)
+  * circuit output  s = <Z0> (qubit 0) in [-1, 1].   s >= 0  -> predict benign (1)
   * F1 and AUC are computed with MALIGNANT as the positive class.
 """
 import json
@@ -52,7 +52,7 @@ def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
     noise > 0 adds a noise channel (depolarizing / amplitude_damping / bit_flip) after each layer."""
     device = "default.mixed" if noise > 0 else "default.qubit"
     dev = qml.device(device, wires=n_qubits, shots=shots)
-    diff = "backprop" if (noise == 0 and shots is None) else None
+    diff = "parameter-shift" if (noise == 0 and shots is None) else None
     pairs = cnot_pairs(n_qubits, entangler)
 
     def circuit(X, theta):
@@ -76,13 +76,14 @@ def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
                            "bit_flip": qml.BitFlip}[noise_type]
                 for i in range(n_qubits):
                     channel(noise, wires=i)
-        return qml.expval(qml.PauliZ(n_qubits - 1))     # last qubit
+        return qml.expval(qml.PauliZ(0))                # qubit 0 (project specification)
 
     return qml.QNode(circuit, dev, interface="autograd", diff_method=diff)
 
 
 def init_theta(seed=42, n_layers=2, n_qubits=4):
     rng = np.random.default_rng(seed)
+    np.random.seed(seed)   
     return pnp.array(rng.uniform(0, 2 * np.pi, (n_layers, n_qubits, 2)), requires_grad=True)
 
 
