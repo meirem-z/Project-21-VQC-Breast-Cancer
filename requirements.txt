@@ -1,5 +1,5 @@
-numpy
-scipy
-scikit-learn
-matplotlib
-pennylane
+numpy==2.2.5
+scipy==1.16.2
+scikit-learn==1.7.2
+matplotlib==3.10.1
+pennylane==0.45.1
