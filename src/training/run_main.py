@@ -1,5 +1,5 @@
 """
-run_main.py - Main experiment: VQC (4 qubits, 2 layers, linear CNOT, Adam, MSE, 100 epochs, batch 32).
+run_main.py - Main experiment: VQC (4 qubits, 2 layers, ring CNOT, Adam, MSE, 100 epochs, batch 32).
 Runs 3 seeds (mean +- std), saves figures + predictions for Member 3.
 Run:  python run_main.py
 """
@@ -81,7 +81,7 @@ plt.legend(loc="lower right"); plt.grid(alpha=.3); plt.tight_layout()
 plt.savefig(R / "fig_roc.png", dpi=200); plt.close()
 
 # ---- Figure 4: decision boundary in the plane of PCA components 1-2 ----
-qn = vm.build_qnode(4, 2, "linear", False)
+qn = vm.build_qnode()
 theta = vm.pnp.array(o["theta"], requires_grad=False)
 g = np.linspace(-np.pi, np.pi, 120)
 G1, G2 = np.meshgrid(g, g)

@@ -1,8 +1,8 @@
 """
 
-4 qubits, angle encoding (RY), 2 variational layers {RY, RZ} + linear CNOT,
+4 qubits, angle encoding (RY), 2 variational layers {RY, RZ} + ring CNOT (as in code skeleton 5.1.5),
 measurement: <Z> on qubit 0 (project specification).
-With linear CNOTs, features 3 and 4 do not affect this output.
+The last CNOT (3 -> 0) lets all four features reach qubit 0.
 Trainable parameters: 2 layers x 4 qubits x 2 = 16.
 """
 import numpy as np
@@ -22,13 +22,13 @@ def encoding(x):
 
 
 def variational_layer(w):
-    """One layer: trainable RY, RZ on each qubit, then linear CNOT chain.
+    """One layer: trainable RY, RZ on each qubit, then a CNOT ring.
     w has shape (N_QUBITS, 2): w[i,0] -> RY, w[i,1] -> RZ."""
     for i in range(N_QUBITS):
         qml.RY(w[i, 0], wires=i)
         qml.RZ(w[i, 1], wires=i)
-    for i in range(N_QUBITS - 1):          # linear entanglement 0-1, 1-2, 2-3
-        qml.CNOT(wires=[i, i + 1])
+    for i in range(N_QUBITS):              # ring entanglement 0-1, 1-2, 2-3, 3-0
+        qml.CNOT(wires=[i, (i + 1) % N_QUBITS])
 
 
 # 2) QNode
@@ -47,6 +47,7 @@ def predict(x, theta):
 
 
 def init_params(seed=42):
+    """Return random trainable angles of shape (layers, qubits, 2)."""
     rng = np.random.default_rng(seed)
     return qml.numpy.array(rng.uniform(0, 2 * np.pi, (N_LAYERS, N_QUBITS, 2)),
                            requires_grad=True)

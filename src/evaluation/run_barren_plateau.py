@@ -22,18 +22,20 @@ rng = np.random.default_rng(0)
 
 
 def make(n, layers, glob):
+    """Build the circuit with a local or global cost observable."""
     dev = qml.device("default.qubit", wires=n)
 
     @qml.qnode(dev)
     def f(x, th):
+        """Return the expectation value for inputs x and angles th."""
         for i in range(n):
             qml.RY(x[i], wires=i)
         for l in range(layers):
             for i in range(n):
                 qml.RY(th[l, i, 0], wires=i)
                 qml.RZ(th[l, i, 1], wires=i)
-            for i in range(n - 1):
-                qml.CNOT(wires=[i, i + 1])
+            for a, b in vm.cnot_pairs(n, vm.ENTANGLER):
+                qml.CNOT(wires=[a, b])
         obs = qml.PauliZ(0)
         if glob:
             for i in range(1, n):

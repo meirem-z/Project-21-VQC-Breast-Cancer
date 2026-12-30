@@ -32,7 +32,7 @@ for g in wanted:
     res[g] = []
     for label, cfg in GROUPS[g]:
         key = tuple(sorted(cfg.items()))
-        base_like = cfg in (dict(n_layers=2), dict(entangler="linear"), dict(optimizer="adam"),
+        base_like = cfg in (dict(n_layers=2), dict(entangler=vm.ENTANGLER), dict(optimizer="adam"),
                             dict(reuploading=False))
         if base_like and "base" in cache:
             out = dict(cache["base"])

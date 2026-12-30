@@ -14,7 +14,7 @@ print("OK 1: data has 4 features and labels in {0,1}")
 
 # 2) configurable model == original circuit (same outputs)
 theta = vm.init_theta(42, 2, 4)
-qn = vm.build_qnode(4, 2, "linear", False)
+qn = vm.build_qnode()
 X = data["X_test"][:10]
 a = vm.scores(qn, theta, X)
 b = np.array([float(vc.vqc(x, theta)) for x in X])
@@ -34,7 +34,7 @@ print("OK 4: CNOT counts linear/ring/all = 3/4/6")
 
 # 5) parameter-shift gradient == backprop gradient
 x = data["X_test"][:1]
-shift_q = vm.build_qnode(4, 2, "linear", False)
+shift_q = vm.build_qnode()
 g_bp = qml.grad(lambda t: shift_q(pnp.array(x, requires_grad=False), t)[0])(theta)
 th = np.array(theta)
 th_p, th_m = th.copy(), th.copy()
@@ -48,4 +48,11 @@ print("OK 5: parameter-shift gradient == backprop gradient (%.6f)" % g_ps)
 z = vm.scores(qn, pnp.zeros((2, 4, 2)), np.zeros((3, 4)))
 assert np.allclose(z, 1.0)
 print("OK 6: x=0, theta=0 gives <Z0> = +1")
+# 7) every one of the 4 features must influence the output
+base = vm.scores(qn, theta, X)
+for j in range(4):
+    X_mod = X.copy()
+    X_mod[:, j] += 0.7
+    assert not np.allclose(vm.scores(qn, theta, X_mod), base), f"feature {j + 1} is ignored"
+print("OK 7: all 4 features affect the output")
 print("\nALL TESTS PASSED")

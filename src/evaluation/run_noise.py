@@ -27,7 +27,7 @@ noise_res = {}
 for ntype in ["depolarizing", "amplitude_damping", "bit_flip"]:
     noise_res[ntype] = []
     for p in P_LIST:
-        qn = vm.build_qnode(4, 2, "linear", False, noise=p, noise_type=ntype)
+        qn = vm.build_qnode(noise=p, noise_type=ntype)
         sc = vm.scores(qn, theta, X)
         m = vm.metrics(sc, y)
         noise_res[ntype].append({"p": p, "accuracy": m["accuracy"], "f1_malignant": m["f1_malignant"],
@@ -40,7 +40,7 @@ shot_res = []
 for shots in [10, 100, 1000, 10000]:
     accs = []
     for rep in range(5):                                   # sampling noise -> repeat 5 times
-        qn = vm.build_qnode(4, 2, "linear", False, shots=shots)
+        qn = vm.build_qnode(shots=shots)
         accs.append(vm.metrics(vm.scores(qn, theta, X), y)["accuracy"])
     shot_res.append({"shots": shots, "acc_mean": float(np.mean(accs)), "acc_std": float(np.std(accs))})
     print(f"shots={shots:<6} acc = {np.mean(accs):.4f} +- {np.std(accs):.4f}")

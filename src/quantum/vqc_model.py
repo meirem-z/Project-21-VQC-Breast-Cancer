@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]          # repository root
 DATA_PATH = ROOT / "data" / "processed_data.npz"
 RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
+ENTANGLER = "ring"       # entangling pattern of the main model
 
 
 # --------------------------------------------------------------------------- data
@@ -46,7 +47,7 @@ def cnot_pairs(n, pattern):
     raise ValueError(pattern)
 
 
-def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
+def build_qnode(n_qubits=4, n_layers=2, entangler=ENTANGLER, reuploading=False,
                 noise=0.0, shots=None, noise_type="depolarizing"):
     """Build the VQC as a QNode taking (X of shape (N, n_qubits), theta of shape (L, n, 2)).
     noise > 0 adds a noise channel (depolarizing / amplitude_damping / bit_flip) after each layer."""
@@ -56,7 +57,9 @@ def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
     pairs = cnot_pairs(n_qubits, entangler)
 
     def circuit(X, theta):
+        """Run the VQC on a batch X and return <Z0> per sample."""
         def encode():                                   # angle encoding RY(x_i)
+            """Angle-encode the features with RY rotations."""
             for i in range(n_qubits):
                 qml.RY(X[:, i], wires=i)
 
@@ -82,6 +85,7 @@ def build_qnode(n_qubits=4, n_layers=2, entangler="linear", reuploading=False,
 
 
 def init_theta(seed=42, n_layers=2, n_qubits=4):
+    """Return seeded random initial angles of shape (L, n, 2)."""
     rng = np.random.default_rng(seed)
     np.random.seed(seed)   
     return pnp.array(rng.uniform(0, 2 * np.pi, (n_layers, n_qubits, 2)), requires_grad=True)
@@ -94,6 +98,7 @@ def scores(qnode, theta, X):
 
 
 def mse_loss(qnode, theta, X, y_pm1):
+    """Mean squared error between circuit outputs and labels in {-1, +1}."""
     return pnp.mean((qnode(pnp.array(X, requires_grad=False), theta) - y_pm1) ** 2)
 
 
@@ -119,6 +124,7 @@ def train(qnode, theta, data, optimizer="adam", epochs=100, batch_size=32, lr=0.
     history = []
 
     def log(epoch, th):
+        """Append train/validation loss and accuracy to the history."""
         history.append({
             "epoch": epoch,
             "train_loss": float(mse_loss(qnode, th, Xtr, ytr)),
@@ -142,9 +148,11 @@ def train(qnode, theta, data, optimizer="adam", epochs=100, batch_size=32, lr=0.
         state = {"it": 0}
 
         def fun(flat):
+            """COBYLA objective: training MSE for flat parameters."""
             return float(mse_loss(qnode, pnp.array(flat.reshape(shape)), Xtr, ytr))
 
         def cb(flat):
+            """COBYLA callback: log progress periodically."""
             state["it"] += 1
             if state["it"] % max(1, cobyla_maxiter // epochs) == 0:
                 log(state["it"], pnp.array(flat.reshape(shape)))
@@ -157,7 +165,7 @@ def train(qnode, theta, data, optimizer="adam", epochs=100, batch_size=32, lr=0.
     return theta, history, time.time() - t0
 
 
-def run_experiment(name, data, seed=42, n_qubits=4, n_layers=2, entangler="linear",
+def run_experiment(name, data, seed=42, n_qubits=4, n_layers=2, entangler=ENTANGLER,
                    reuploading=False, optimizer="adam", epochs=100, **kw):
     """Build, train and evaluate one configuration. Returns a JSON-friendly dict + arrays."""
     qnode = build_qnode(n_qubits, n_layers, entangler, reuploading)
@@ -183,10 +191,12 @@ def run_experiment(name, data, seed=42, n_qubits=4, n_layers=2, entangler="linea
 
 
 def save_json(obj, name):
+    """Write an object to results/<name> as JSON."""
     with open(RESULTS / name, "w") as f:
         json.dump(obj, f, indent=2)
 
 
 def load_json(name, default=None):
+    """Read results/<name>, or return default if missing."""
     p = RESULTS / name
     return json.load(open(p)) if p.exists() else default

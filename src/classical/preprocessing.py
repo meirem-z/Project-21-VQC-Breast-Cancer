@@ -59,6 +59,7 @@ svm_training_time = time.perf_counter() - start
 
 # 7. Evaluate (malignant is the positive class)
 def evaluate(name, model, X_data, y_true, split):
+    """Print accuracy, F1, AUC and confusion matrix (malignant = positive)."""
     pred = model.predict(X_data)
     if isinstance(model, SVC):
         score = -model.decision_function(X_data)
