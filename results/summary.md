@@ -5,60 +5,60 @@
 | Model | Accuracy | F1 | AUC | Training time (s) |
 |---|---|---|---|---|
 | Majority class | 0.6279 | 0.0000 | 0.5000 | - |
-| Classical SVM (RBF) - reference, official numbers: Member 1 | 0.9535 | 0.9333 | 0.9942 | 0.0049 |
-| VQC (4 qubits, 2 layers), mean ± std over 3 seeds | 0.8953 ± 0.0000 | 0.8421 ± 0.0000 | 0.9688 ± 0.0017 | 238.0 |
-| VQC + re-uploading (seed 42) | 0.7442 | 0.6452 | 0.8449 | 145.64 |
+| Classical SVM (RBF) - reference| 0.9535 | 0.9333 | 0.9942 | 0.0050 |
+| VQC (4 qubits, 2 layers), mean ± std over 3 seeds | 0.8915 ± 0.0055 | 0.8427 ± 0.0067 | 0.9468 ± 0.0125 | 358.2 |
+| VQC + re-uploading (seed 42) | 0.8140 | 0.7333 | 0.9138 | 400.48 |
 
-Validation (mean over seeds): accuracy 0.9451 ± 0.0055, F1 0.9213 ± 0.0085, AUC 0.9709 ± 0.0019
+Validation (mean over seeds): accuracy 0.8902 ± 0.0388, F1 0.8480 ± 0.0472, AUC 0.9373 ± 0.0123
 
-Circuit: 16 parameters, 26 gates, depth 10.
+Circuit: 16 parameters, 28 gates, depth 13.
 
-Official run (seed 42) test confusion matrix, malignant = positive, [[TP, FN], [FP, TN]] = [[24, 8], [1, 53]]
+Official run (seed 42) test confusion matrix, malignant = positive, [[TP, FN], [FP, TN]] = [[25, 7], [2, 52]]
 
 ## Ablation studies (seed 42, test set)
 
 | Group | Configuration | Params | Depth | Val acc | Test acc | Test F1 | Test AUC | Time (s) |
 |---|---|---|---|---|---|---|---|---|
-| layers | layers=1 | 8 | 6 | 0.8941 | 0.8837 | 0.8276 | 0.9624 | 76.56 |
-| layers | layers=2 | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 230.41 |
-| layers | layers=3 | 24 | 14 | 0.9412 | 0.8953 | 0.8421 | 0.9595 | 514.33 |
-| entangler | linear | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 230.41 |
-| entangler | ring | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9583 | 369.59 |
-| entangler | all-to-all | 16 | 14 | 0.9176 | 0.8953 | 0.8475 | 0.9618 | 411.32 |
-| optimizer | Adam | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 230.41 |
-| optimizer | SPSA | 16 | 10 | 0.9176 | 0.8953 | 0.8421 | 0.9745 | 46.87 |
-| optimizer | COBYLA | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 25.43 |
-| reuploading | no re-uploading | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 230.41 |
-| reuploading | re-uploading | 16 | 11 | 0.8471 | 0.7442 | 0.6452 | 0.8449 | 145.64 |
+| layers | layers=1 | 8 | 7 | 0.6941 | 0.6860 | 0.4255 | 0.7714 | 116.72 |
+| layers | layers=2 | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9583 | 321.08 |
+| layers | layers=3 | 24 | 19 | 0.9176 | 0.9186 | 0.8814 | 0.9907 | 621.59 |
+| entangler | linear | 16 | 10 | 0.9412 | 0.8953 | 0.8421 | 0.9693 | 196.49 |
+| entangler | ring | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9583 | 321.08 |
+| entangler | all-to-all | 16 | 14 | 0.9176 | 0.8953 | 0.8475 | 0.9618 | 343.9 |
+| optimizer | Adam | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9583 | 321.08 |
+| optimizer | SPSA | 16 | 13 | 0.9176 | 0.8721 | 0.8070 | 0.9554 | 25.96 |
+| optimizer | COBYLA | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9589 | 11.29 |
+| reuploading | no re-uploading | 16 | 13 | 0.9176 | 0.8953 | 0.8475 | 0.9583 | 321.08 |
+| reuploading | re-uploading | 16 | 14 | 0.8353 | 0.8140 | 0.7333 | 0.9138 | 400.48 |
 
 ## Barren plateau analysis (variance of the gradient)
 
 | n qubits | local cost, 2 layers | local cost, n layers | global cost, n layers |
 |---|---|---|---|
-| 2 | 3.01e-01 | 3.14e-01 | 1.08e-01 |
-| 4 | 3.00e-01 | 1.03e-01 | 3.22e-02 |
-| 6 | 2.90e-01 | 3.26e-02 | 7.02e-03 |
-| 8 | 2.98e-01 | 1.78e-02 | 1.96e-03 |
-| 10 | 2.44e-01 | 6.49e-03 | 5.10e-04 |
+| 2 | 2.94e-01 | 2.44e-01 | 3.18e-02 |
+| 4 | 5.94e-02 | 3.41e-02 | 3.41e-02 |
+| 6 | 1.61e-02 | 7.03e-03 | 7.66e-03 |
+| 8 | 5.55e-03 | 2.16e-03 | 2.02e-03 |
+| 10 | 1.82e-03 | 4.33e-04 | 5.25e-04 |
 
-Slope of log2(Var) per added qubit: local cost, 2 layers: -0.03, local cost, n layers: -0.69, global cost, n layers: -0.98
+Slope of log2(Var) per added qubit: local cost, 2 layers: -0.90, local cost, n layers: -1.11, global cost, n layers: -0.80
 
 ## NISQ noise study (trained circuit, test accuracy)
 
 | p | depolarizing | amplitude_damping | bit_flip |
 |---|---|---|---|
-| 0.0 | 0.8953 (amp=0.80) | 0.8953 (amp=0.80) | 0.8953 (amp=0.80) |
-| 0.001 | 0.8953 (amp=0.80) | 0.8953 (amp=0.80) | 0.8953 (amp=0.80) |
-| 0.005 | 0.8953 (amp=0.79) | 0.8953 (amp=0.79) | 0.8953 (amp=0.78) |
-| 0.01 | 0.8953 (amp=0.78) | 0.8953 (amp=0.78) | 0.8953 (amp=0.77) |
-| 0.02 | 0.8953 (amp=0.76) | 0.8953 (amp=0.77) | 0.8953 (amp=0.73) |
-| 0.05 | 0.8953 (amp=0.70) | 0.8953 (amp=0.72) | 0.9070 (amp=0.64) |
-| 0.1 | 0.8953 (amp=0.60) | 0.8953 (amp=0.65) | 0.9070 (amp=0.51) |
-| 0.2 | 0.8953 (amp=0.43) | 0.8953 (amp=0.51) | 0.9070 (amp=0.28) |
+| 0.0 | 0.8953 (amp=0.77) | 0.8953 (amp=0.77) | 0.8953 (amp=0.77) |
+| 0.001 | 0.8953 (amp=0.77) | 0.8953 (amp=0.77) | 0.8953 (amp=0.77) |
+| 0.005 | 0.8953 (amp=0.75) | 0.8953 (amp=0.76) | 0.8953 (amp=0.76) |
+| 0.01 | 0.8953 (amp=0.73) | 0.8837 (amp=0.75) | 0.8953 (amp=0.75) |
+| 0.02 | 0.8953 (amp=0.69) | 0.8953 (amp=0.74) | 0.8837 (amp=0.74) |
+| 0.05 | 0.8953 (amp=0.59) | 0.8953 (amp=0.70) | 0.8837 (amp=0.69) |
+| 0.1 | 0.8953 (amp=0.44) | 0.8837 (amp=0.58) | 0.8837 (amp=0.61) |
+| 0.2 | 0.8953 (amp=0.22) | 0.8721 (amp=0.53) | 0.8837 (amp=0.46) |
 
 | shots | accuracy (mean ± std, 5 repetitions) |
 |---|---|
-| 10 | 0.8907 ± 0.0174 |
-| 100 | 0.9093 ± 0.0047 |
-| 1000 | 0.9023 ± 0.0057 |
-| 10000 | 0.8953 ± 0.0000 |
+| 10 | 0.8651 ± 0.0189 |
+| 100 | 0.8837 ± 0.0074 |
+| 1000 | 0.8977 ± 0.0047 |
+| 10000 | 0.8884 ± 0.0057 |
