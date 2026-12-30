@@ -6,13 +6,13 @@ University Ferhat Abbas Sétif 1 — Master 2 Quantum Computing — Quantum Mach
 
 ## Team
 
-| Member | Role | Name | Student ID |
+| Member | Role | Name |
 |---|---|---|---|
-| Member 1 | Classical part: data preprocessing and classical SVM baseline | *(to fill)* | *(to fill)* |
-| Member 2 | Quantum part: circuit, VQC training, ablations, barren plateau, noise study | *(to fill)* | *(to fill)* |
-| Member 3 | Comparison and validation of the quantum and classical models | *(to fill)* | *(to fill)* |
+| Member 1 | Classical part: data preprocessing and classical SVM baseline | Zaghlaoui Meriam |
+| Member 2 | Quantum part: circuit, VQC training, ablations, barren plateau, noise study | Lakehal Chaima |
+| Member 3 | Comparison and validation of the quantum and classical models |Messen Yousra | 
 
-Group leader: *(to fill)*
+Group leader: Lakehal Chaima
 
 ## 1. Project Overview
 
