@@ -279,6 +279,6 @@ python src/quantum/test_on_real_data.py data/processed_data.npz
 - [x] Classical SVM baseline
 - [x] Processed dataset export
 - [x] Preprocessing and SVM documentation
-- [ ] Variational Quantum Classifier implementation
-- [ ] Final evaluation and comparison
+- [x] Variational Quantum Classifier implementation
+- [x] Final evaluation and comparison
 
