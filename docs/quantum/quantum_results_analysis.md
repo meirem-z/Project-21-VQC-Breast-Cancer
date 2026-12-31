@@ -14,7 +14,7 @@ Main model: 4 qubits, 2 layers, **ring** CNOT, Adam (lr 0.05), MSE, 100 epochs, 
 | **VQC (mean ± std, 3 seeds)** | **0.8915 ± 0.0055** | **0.8427 ± 0.0067** | **0.9468 ± 0.0125** |
 | VQC, official run (seed 42) | 0.8953 | 0.8475 | 0.9583 |
 
-- The VQC learns (about 28% accuracy with random parameters, about 89% after training) and is about 26 points above the majority baseline.
+- The VQC learns (about 89% test accuracy after training; before training it ranges from 51% to 80%, depending on the random angles) and is about 26 points above the majority baseline.
 - The classical SVM remains better (95.4% vs 89.2% on average; 82 vs 77 correct out of 86 for the official run). With only 86 test samples, one sample is 1.16 points. **No quantum advantage is observed.**
 - Validation accuracy is 0.8902 ± 0.0388: seed 2 is clearly worse on validation (0.835) than seeds 42 and 1 (0.918), so the result depends on the random initialisation.
 - Cost: about 6 minutes per training run (parameter-shift on a CPU simulator). The circuit has 16 parameters, 28 gates and depth 13.
@@ -31,6 +31,8 @@ Main model: 4 qubits, 2 layers, **ring** CNOT, Adam (lr 0.05), MSE, 100 epochs, 
 | Data re-uploading | 0.814 (0.914) vs 0.895 (0.958) | Worse with this ansatz and 100 epochs. Possible reasons, not tested: a more oscillating function of the inputs that is harder to optimise and easier to overfit with 398 samples. |
 
 Caveat: single seed per ablation, while the main experiment shows seed-to-seed AUC variation of ±0.0125; only large differences (1 layer, re-uploading) are clearly meaningful.
+
+On validation, 2 and 3 layers are tied (0.918), so we keep 2 layers.
 
 ## 3. Barren plateau analysis
 

@@ -103,6 +103,11 @@ Interpretation:
 
 The model correctly classified 81 out of 85 validation samples.
 
+### 5.2 Test Results
+
+The SVM reached 95.35% accuracy, 93.33% F1 and 99.42% AUC on the test set.
+It correctly classified 82 of 86 samples and missed 4 of 32 malignant cases.
+
 ## 6. Exported Dataset
 
 The processed data was saved in:

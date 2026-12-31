@@ -3,7 +3,6 @@ import os
 import time
 
 import numpy as np
-import pandas as pd
 from sklearn.datasets import load_breast_cancer
 from sklearn.decomposition import PCA
 from sklearn.dummy import DummyClassifier
@@ -17,7 +16,7 @@ data = load_breast_cancer()
 X, y = data.data, data.target
 print("Samples:", X.shape[0], "| Features:", X.shape[1])
 print("Target names:", data.target_names)
-print(pd.Series(y).value_counts())
+print("Class counts (malignant, benign):", np.bincount(y))
 
 # 2. Split: 70% train, 15% validation, 15% test
 X_train, X_temp, y_train, y_temp = train_test_split(

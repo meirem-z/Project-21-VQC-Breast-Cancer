@@ -8,7 +8,7 @@ University Ferhat Abbas Sétif 1 — Master 2 Quantum Computing — Quantum Mach
 
 | Member | Role | Name |
 |---|---|---|
-| Member 1 | Classical part: data preprocessing and classical SVM baseline | Zaghlaoui Meriam |
+| Member 1 | Classical part: data preprocessing and classical SVM baseline | Zaghlaoui Meriem |
 | Member 2 | Quantum part: circuit, VQC training, ablations, barren plateau, noise study | Lakehal Chaima |
 | Member 3 | Comparison and validation of the quantum and classical models |Messen Yousra | 
 
@@ -163,12 +163,12 @@ Each script can also be run alone (for example `python src/quantum/test_model.py
 | Classical SVM (RBF), reference values | 0.953 | 0.933 | 0.994 |
 | **VQC (4 qubits, 2 layers, ring CNOT, mean ± std of 3 seeds)** | **0.892 ± 0.006** | **0.843 ± 0.007** | **0.947 ± 0.013** |
 
-The VQC learns (about 28% accuracy with random parameters, about 89% after training) but does not outperform the classical SVM on this task. The final, official comparison is made by Member 3.
+The VQC learns (about 89% test accuracy after training; before training it ranges from 51% to 80%, depending on the random angles) but does not outperform the classical SVM on this task. The final, official comparison is made by Member 3.
 
 ![Loss curve](results/fig_loss_curve.png)
 ![Decision boundary](results/fig_decision_boundary.png)
 
-Full tables and analysis: `results/quantum/summary.md`, `docs/quantum/quantum_circuit.md`, `docs/quantum/quantum_results_analysis.md`.
+Full tables and analysis: `results/summary.md`, `docs/quantum/quantum_circuit.md`, `docs/quantum/quantum_results_analysis.md`.
 
 ## 8. Project Status
 

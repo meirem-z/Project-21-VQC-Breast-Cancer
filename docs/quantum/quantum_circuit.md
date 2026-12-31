@@ -85,4 +85,4 @@ The predicted class is sign(ŷ(x)): +1 = benign, -1 = malignant.
 
 - Features: 4 PCA components, rescaled to [-π, π] with a `MinMaxScaler` fitted on the training set (with `clip=True`, so validation and test values also stay in [-π, π]).
 - Labels in `processed_data.npz` are {0, 1} (0 = malignant, 1 = benign), converted to {-1, +1} with `y = 2*y - 1` for training.
-- Trained results: see `results/summary.md` and `docs/quantum_results_analysis.md`.
+- Trained results: see `results/summary.md` and `docs/quantum/quantum_results_analysis.md`.
