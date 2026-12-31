@@ -144,7 +144,7 @@ Details: `docs/preprocessing_and_svm.md`.
 
 A VQC implemented with PennyLane: 4 qubits, angle encoding (RY), 2 trainable layers (RY, RZ + ring of CNOT: 0-1, 1-2, 2-3, 3-0), measurement of Pauli-Z on qubit 0 (16 trainable parameters, 28 gates, depth 13). The ring closes the loop so that all four features can influence qubit 0 (a linear chain ignores features 3 and 4).
 
-![VQC circuit](docs/circuit_diagram.png)
+![VQC circuit](docs/quantum/circuit_diagram.png)
 
 Run the whole quantum pipeline (tests, training, ablations, barren-plateau analysis, noise study, summary tables). Training uses the parameter-shift rule on a CPU simulator: about 6 minutes per run, about 1 hour for everything:
 
