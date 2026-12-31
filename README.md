@@ -45,20 +45,23 @@ Project-21-VQC-Breast-Cancer/
 │   └── processed_data.npz            # preprocessed data (Member 1)
 │
 ├── src/
-│   ├── preprocessing.py              # preprocessing + classical SVM (Member 1)
-│   └── quantum/                      # quantum part (Member 2)
-│       ├── vqc_circuit.py            # basic circuit and diagram
-│       ├── vqc_model.py              # configurable model, training, metrics
-│       ├── run_main.py               # main experiment (3 seeds), figures, predictions
-│       ├── run_ablations.py          # layers, entanglement, optimizer, re-uploading
-│       ├── run_barren_plateau.py     # gradient variance vs number of qubits
-│       ├── run_noise.py              # NISQ noise and finite-shot study
-│       ├── make_summary.py           # builds results/summary.md
-│       ├── test_model.py             # unit tests
-│       └── run_all.py                # runs the whole quantum pipeline
+│   ├── classical/
+│   │   └── preprocessing.py          # preprocessing + classical baselines (Member 1)
+│   ├── quantum/                      # quantum circuit and model (Member 2)
+│   │   ├── vqc_circuit.py            # basic circuit and diagram
+│   │   ├── vqc_model.py              # configurable model, training, metrics
+│   │   └── test_model.py             # unit tests
+│   ├── training/                     # experiments (Member 2)
+│   │   ├── run_main.py               # main experiment (3 seeds), figures, predictions
+│   │   └── run_ablations.py          # layers, entanglement, optimizer, re-uploading
+│   ├── evaluation/                   # analyses (Member 2)
+│   │   ├── run_barren_plateau.py     # gradient variance vs number of qubits
+│   │   ├── run_noise.py              # NISQ noise and finite-shot study
+│   │   └── make_summary.py           # builds results/summary.md
+│   └── run_all.py                    # runs the whole quantum pipeline
 │
 ├── results/                          # figures, JSON results, predictions of the VQC
-├── docs/                             # documentation
+├── docs/
 │   ├── preprocessing_and_svm.md
 │   ├── quantum_circuit.md
 │   ├── quantum_results_analysis.md
@@ -87,7 +90,7 @@ The preprocessing pipeline consists of the following steps:
 
 The four principal components preserve approximately **80.28% of the original variance**.
 
-To prevent data leakage, preprocessing transformations are fitted only on the training data and then applied to the validation and test sets. As a consequence, validation and test values can slightly exceed [-π, π].
+To prevent data leakage, preprocessing transformations are fitted only on the training data and then applied to the validation and test sets. The rescaling uses `clip=True`, so validation and test values also stay in [-π, π].
 
 The processed dataset is saved in `data/processed_data.npz`. It contains six arrays:
 
@@ -114,7 +117,7 @@ X_test, y_test = data["X_test"], data["y_test"]
 Run the preprocessing script from the main project directory:
 
 ```
-python src/preprocessing.py
+python src/classical/preprocessing.py
 ```
 
 ## 6. Classical SVM Baseline (Member 1)
@@ -139,17 +142,17 @@ Details: `docs/preprocessing_and_svm.md`.
 
 ## 7. Quantum Part: Variational Quantum Classifier (Member 2)
 
-A VQC implemented with PennyLane: 4 qubits, angle encoding (RY), 2 trainable layers (RY, RZ + linear CNOT), measurement of Pauli-Z on qubit 0 (16 trainable parameters, 26 gates, depth 10).
+A VQC implemented with PennyLane: 4 qubits, angle encoding (RY), 2 trainable layers (RY, RZ + ring of CNOT: 0-1, 1-2, 2-3, 3-0), measurement of Pauli-Z on qubit 0 (16 trainable parameters, 28 gates, depth 13). The ring closes the loop so that all four features can influence qubit 0 (a linear chain ignores features 3 and 4).
 
 ![VQC circuit](docs/circuit_diagram.png)
 
-Run the whole quantum pipeline (tests, training, ablations, barren-plateau analysis, noise study, summary tables; about 6-10 minutes):
+Run the whole quantum pipeline (tests, training, ablations, barren-plateau analysis, noise study, summary tables). Training uses the parameter-shift rule on a CPU simulator: about 6 minutes per run, about 1 hour for everything:
 
 ```
-python src/quantum/run_all.py
+python src/run_all.py
 ```
 
-Each script can also be run alone from `src/quantum` (for example `python run_main.py`).
+Each script can also be run alone (for example `python src/quantum/test_model.py` for the 7 unit tests, or `python src/training/run_main.py`).
 
 ### Main results (test set, malignant = positive class)
 
@@ -157,9 +160,9 @@ Each script can also be run alone from `src/quantum` (for example `python run_ma
 |---|---|---|---|
 | Majority class | 0.628 | 0.000 | 0.500 |
 | Classical SVM (RBF), reference values | 0.953 | 0.933 | 0.994 |
-| **VQC (4 qubits, 2 layers, mean of 3 seeds)** | **0.895** | **0.842** | **0.968** |
+| **VQC (4 qubits, 2 layers, ring CNOT, mean ± std of 3 seeds)** | **0.892 ± 0.006** | **0.843 ± 0.007** | **0.947 ± 0.013** |
 
-The VQC learns (about 28% accuracy with random parameters, 89.5% after training) but does not outperform the classical SVM on this task. The final, official comparison is made by Member 3.
+The VQC learns (about 28% accuracy with random parameters, about 89% after training) but does not outperform the classical SVM on this task. The final, official comparison is made by Member 3.
 
 ![Loss curve](results/fig_loss_curve.png)
 ![Decision boundary](results/fig_decision_boundary.png)
