@@ -63,9 +63,10 @@ Project-21-VQC-Breast-Cancer/
 ├── results/                          # figures, JSON results, predictions of the VQC
 ├── docs/
 │   ├── preprocessing_and_svm.md
-│   ├── quantum_circuit.md
-│   ├── quantum_results_analysis.md
-│   └── circuit_diagram.png
+│   ├──  quantum/ 
+├    ├── quantum_circuit.md
+│    ├── quantum_results_analysis.md
+│    └── circuit_diagram.png
 │
 ├── requirements.txt
 └── README.md
