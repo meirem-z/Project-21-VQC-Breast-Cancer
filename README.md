@@ -167,7 +167,7 @@ The VQC learns (about 28% accuracy with random parameters, about 89% after train
 ![Loss curve](results/fig_loss_curve.png)
 ![Decision boundary](results/fig_decision_boundary.png)
 
-Full tables and analysis: `results/summary.md`, `docs/quantum_circuit.md`, `docs/quantum_results_analysis.md`.
+Full tables and analysis: `results/quantum/summary.md`, `docs/quantum/quantum_circuit.md`, `docs/quantum/quantum_results_analysis.md`.
 
 ## 8. Project Status
 
